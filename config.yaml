@@ -1,0 +1,39 @@
+# Sand-Turner Configuration
+
+scoring:
+  # Dimensions and their weights for interestingness scoring
+  dimensions:
+    depth: 0.3
+    specificity: 0.25
+    novelty: 0.25
+    actionability: 0.2
+
+  # Score thresholds for flow states
+  thresholds:
+    normal: 30        # 0-30: particles spiral normally
+    slowing: 60       # 30-60: rotation slows
+    near_stopped: 90  # 60-90: particles suspended
+    reverse: 95       # 95+: reverse flow (rare)
+
+embedding:
+  model: "all-MiniLM-L6-v2"
+  # vector_store: chromadb or faiss
+  vector_store: "chromadb"
+  collection_name: "conversations"
+
+audio:
+  device: null  # null = default device
+  sample_rate: 16000
+
+brain:
+  tier1_interval_s: 2    # Fast path: embedding rarity check
+  tier2_interval_s: 20   # Slow path: full LLM scoring
+
+hand:
+  update_hz: 60
+  easing_speed: 0.05  # How fast current_score approaches target_score
+
+reverse_threshold:
+  initial: 95
+  escalation_step: 0.5
+  persistence_file: "data/reverse_threshold.json"

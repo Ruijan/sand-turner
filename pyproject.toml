@@ -1,0 +1,26 @@
+[project]
+name = "sand-turner"
+version = "0.1.0"
+description = "A steampunk hourglass where ferromagnetic sand responds to conversation quality"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40",
+    "openai>=1.50",
+    "chromadb>=0.5",
+    "faiss-cpu>=1.8",
+    "sentence-transformers>=3.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
