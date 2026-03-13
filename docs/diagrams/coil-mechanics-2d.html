@@ -1,0 +1,161 @@
+<h2>How Rotating Fields Move a Particle — 2D</h2>
+<p class="subtitle">Key principle: ferromagnetic particles are attracted toward the <strong>strongest</strong> field region. By cycling which coil is strongest, we pull the particle around a circle.</p>
+
+<div class="section">
+  <h3>The Setup (Top View)</h3>
+  <p style="color:#aaa;">4 coils at 90° around a glass cylinder. The particle sits inside the cylinder. Each coil is an electromagnet — it creates a field gradient that <em>attracts</em> the particle toward it (ferromagnetic = always attracted, never repelled).</p>
+
+  <div style="display:flex; justify-content:center; margin:20px 0;">
+    <svg viewBox="0 0 400 400" width="350" height="350" style="background:#0d0d1a; border-radius:12px;">
+      <!-- Glass cylinder -->
+      <circle cx="200" cy="200" r="120" fill="none" stroke="#445" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="200" y="340" text-anchor="middle" fill="#556" font-size="12">glass cylinder (top view)</text>
+
+      <!-- Coils -->
+      <rect x="185" y="30" width="30" height="40" rx="4" fill="#e8a87c" opacity="0.8"/>
+      <text x="200" y="25" text-anchor="middle" fill="#e8a87c" font-size="13" font-weight="bold">Coil 1</text>
+
+      <rect x="330" y="185" width="40" height="30" rx="4" fill="#7ec8e3" opacity="0.8"/>
+      <text x="350" y="175" text-anchor="middle" fill="#7ec8e3" font-size="13" font-weight="bold">Coil 2</text>
+
+      <rect x="185" y="330" width="30" height="40" rx="4" fill="#95e1d3" opacity="0.8"/>
+      <text x="200" y="385" text-anchor="middle" fill="#95e1d3" font-size="13" font-weight="bold">Coil 3</text>
+
+      <rect x="30" y="185" width="40" height="30" rx="4" fill="#f38181" opacity="0.8"/>
+      <text x="50" y="175" text-anchor="middle" fill="#f38181" font-size="13" font-weight="bold">Coil 4</text>
+
+      <!-- Particle -->
+      <circle cx="200" cy="200" r="8" fill="#ffd700"/>
+      <text x="200" y="195" text-anchor="middle" fill="#000" font-size="9" font-weight="bold">Fe</text>
+    </svg>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Step-by-Step: One Full Rotation</h3>
+  <p style="color:#aaa; margin-bottom:16px;">Each step shows which coil is at max current. The particle gets pulled toward the strongest field. By cycling through coils, the particle orbits.</p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+
+    <!-- Step 1 -->
+    <div style="background:#1a1a2e; border-radius:10px; padding:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span style="background:#e8a87c; color:#000; font-weight:bold; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px;">1</span>
+        <span style="color:#e8a87c; font-weight:bold;">Coil 1 at MAX</span>
+      </div>
+      <svg viewBox="0 0 200 200" width="180" height="180" style="display:block; margin:0 auto;">
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#334" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <!-- Coils with intensity -->
+        <rect x="90" y="15" width="20" height="20" rx="3" fill="#e8a87c" opacity="1.0"/>
+        <rect x="165" y="90" width="20" height="20" rx="3" fill="#7ec8e3" opacity="0.15"/>
+        <rect x="90" y="165" width="20" height="20" rx="3" fill="#95e1d3" opacity="0.15"/>
+        <rect x="15" y="90" width="20" height="20" rx="3" fill="#f38181" opacity="0.15"/>
+        <!-- Force arrow -->
+        <line x1="100" y1="100" x2="100" y2="55" stroke="#e8a87c" stroke-width="2.5" marker-end="url(#arr1)"/>
+        <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#e8a87c"/></marker></defs>
+        <!-- Particle -->
+        <circle cx="100" cy="100" r="6" fill="#ffd700"/>
+      </svg>
+      <p style="color:#aaa; font-size:0.8em; text-align:center; margin:4px 0 0;">Particle pulled <strong>upward</strong> toward Coil 1</p>
+    </div>
+
+    <!-- Step 2 -->
+    <div style="background:#1a1a2e; border-radius:10px; padding:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span style="background:#7ec8e3; color:#000; font-weight:bold; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px;">2</span>
+        <span style="color:#7ec8e3; font-weight:bold;">Coil 2 at MAX</span>
+      </div>
+      <svg viewBox="0 0 200 200" width="180" height="180" style="display:block; margin:0 auto;">
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#334" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <rect x="90" y="15" width="20" height="20" rx="3" fill="#e8a87c" opacity="0.15"/>
+        <rect x="165" y="90" width="20" height="20" rx="3" fill="#7ec8e3" opacity="1.0"/>
+        <rect x="90" y="165" width="20" height="20" rx="3" fill="#95e1d3" opacity="0.15"/>
+        <rect x="15" y="90" width="20" height="20" rx="3" fill="#f38181" opacity="0.15"/>
+        <!-- Force arrow -->
+        <line x1="100" y1="75" x2="145" y2="75" stroke="#7ec8e3" stroke-width="2.5" marker-end="url(#arr2)"/>
+        <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7ec8e3"/></marker></defs>
+        <!-- Particle (moved up from step 1) -->
+        <circle cx="100" cy="75" r="6" fill="#ffd700"/>
+      </svg>
+      <p style="color:#aaa; font-size:0.8em; text-align:center; margin:4px 0 0;">Particle pulled <strong>rightward</strong> toward Coil 2</p>
+    </div>
+
+    <!-- Step 3 -->
+    <div style="background:#1a1a2e; border-radius:10px; padding:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span style="background:#95e1d3; color:#000; font-weight:bold; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px;">3</span>
+        <span style="color:#95e1d3; font-weight:bold;">Coil 3 at MAX</span>
+      </div>
+      <svg viewBox="0 0 200 200" width="180" height="180" style="display:block; margin:0 auto;">
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#334" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <rect x="90" y="15" width="20" height="20" rx="3" fill="#e8a87c" opacity="0.15"/>
+        <rect x="165" y="90" width="20" height="20" rx="3" fill="#7ec8e3" opacity="0.15"/>
+        <rect x="90" y="165" width="20" height="20" rx="3" fill="#95e1d3" opacity="1.0"/>
+        <rect x="15" y="90" width="20" height="20" rx="3" fill="#f38181" opacity="0.15"/>
+        <!-- Force arrow -->
+        <line x1="145" y1="75" x2="145" y2="120" stroke="#95e1d3" stroke-width="2.5" marker-end="url(#arr3)"/>
+        <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#95e1d3"/></marker></defs>
+        <!-- Particle (moved right from step 2) -->
+        <circle cx="145" cy="75" r="6" fill="#ffd700"/>
+      </svg>
+      <p style="color:#aaa; font-size:0.8em; text-align:center; margin:4px 0 0;">Particle pulled <strong>downward</strong> toward Coil 3</p>
+    </div>
+
+    <!-- Step 4 -->
+    <div style="background:#1a1a2e; border-radius:10px; padding:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span style="background:#f38181; color:#000; font-weight:bold; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px;">4</span>
+        <span style="color:#f38181; font-weight:bold;">Coil 4 at MAX</span>
+      </div>
+      <svg viewBox="0 0 200 200" width="180" height="180" style="display:block; margin:0 auto;">
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#334" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <rect x="90" y="15" width="20" height="20" rx="3" fill="#e8a87c" opacity="0.15"/>
+        <rect x="165" y="90" width="20" height="20" rx="3" fill="#7ec8e3" opacity="0.15"/>
+        <rect x="90" y="165" width="20" height="20" rx="3" fill="#95e1d3" opacity="0.15"/>
+        <rect x="15" y="90" width="20" height="20" rx="3" fill="#f38181" opacity="1.0"/>
+        <!-- Force arrow -->
+        <line x1="145" y1="125" x2="100" y2="125" stroke="#f38181" stroke-width="2.5" marker-end="url(#arr4)"/>
+        <defs><marker id="arr4" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f38181"/></marker></defs>
+        <!-- Particle (moved down from step 3) -->
+        <circle cx="145" cy="125" r="6" fill="#ffd700"/>
+      </svg>
+      <p style="color:#aaa; font-size:0.8em; text-align:center; margin:4px 0 0;">Particle pulled <strong>leftward</strong> toward Coil 4</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px;">
+  <h3>Why It Works — Sinusoidal Currents</h3>
+  <p style="color:#bbb;">In practice, we don't abruptly switch coils on/off. We use <strong>sinusoidal currents with 90° phase shifts</strong> — just like a 2-phase AC motor. This creates a <em>smoothly rotating</em> field maximum that sweeps around the cylinder. The particle chases this moving field peak.</p>
+
+  <div style="background:#1a1a2e; border-radius:10px; padding:16px; margin:12px 0; font-family:monospace; font-size:0.85em; color:#ccc; line-height:1.8;">
+    <span style="color:#e8a87c;">I₁(t) = I_max × sin(ωt)</span> &nbsp;&nbsp;&nbsp;<span style="color:#555;">// Coil 1</span><br>
+    <span style="color:#7ec8e3;">I₂(t) = I_max × sin(ωt + π/2)</span> &nbsp;<span style="color:#555;">// Coil 2 — 90° ahead</span><br>
+    <span style="color:#95e1d3;">I₃(t) = I_max × sin(ωt + π)</span> &nbsp;&nbsp;<span style="color:#555;">// Coil 3 — 180° ahead</span><br>
+    <span style="color:#f38181;">I₄(t) = I_max × sin(ωt + 3π/2)</span> <span style="color:#555;">// Coil 4 — 270° ahead</span>
+  </div>
+
+  <p style="color:#bbb; margin-top:12px;">The <strong>frequency ω</strong> controls rotation speed. Lower ω = slower rotation = more "floating" feel. Higher ω = faster spin. Reverse ω = reverse rotation direction.</p>
+</div>
+
+<div class="section" style="margin-top:24px;">
+  <h3>From 2D Circle → 3D Helix</h3>
+  <p style="color:#bbb;">Each coil is actually a <strong>vertical stack</strong> of electromagnets. By adding a vertical phase gradient (bottom coils slightly ahead of top coils), the rotating field maximum also <em>rises</em> over time. The particle follows: rotating + rising = <strong>helix</strong>.</p>
+
+  <div style="background:#1a1a2e; border-radius:10px; padding:16px; font-family:monospace; font-size:0.85em; color:#aaa;">
+    2D: rotate in a circle &nbsp;→ &nbsp;circular orbit<br>
+    + vertical phase shift &nbsp;→ &nbsp;<span style="color:#ffd700;">helical trajectory</span><br>
+    + gravity pulling down &nbsp;→ &nbsp;<span style="color:#ffd700;">particle spirals down naturally, field can pull it back up</span>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px; padding:16px; background:#1a2a1a; border-radius:10px; border:1px solid #2a4a2a;">
+  <h3 style="color:#95e1d3;">⚡ Your Question: Will it attract or just rotate?</h3>
+  <p style="color:#bbb;"><strong>Both!</strong> A ferromagnetic particle always moves toward the strongest B-field gradient (where the field is changing most rapidly). The coils simultaneously:</p>
+  <ol style="color:#bbb; font-size:0.9em;">
+    <li><strong>Attract</strong> — pull the particle toward the active coil (radial force outward)</li>
+    <li><strong>Rotate</strong> — by cycling which coil is dominant, the attraction point sweeps around</li>
+  </ol>
+  <p style="color:#bbb;">The particle doesn't reach the coil because: (a) the next coil takes over before it gets there, (b) Stokes drag slows it, and (c) opposing coils provide a restoring force. The result is a stable circular orbit inside the cylinder.</p>
+  <p style="color:#aaa; font-size:0.85em; margin-top:8px;">This is exactly what the simulation needs to validate: for given coil strength, particle size, and fluid viscosity, <em>does</em> the particle settle into a stable orbit, or does it slam into the wall?</p>
+</div>
