@@ -177,7 +177,7 @@ Generates a self-contained HTML file that renders an interactive 3D scene.
 
 **`generate_viewer(trajectory, coil_setup, output_path) → Path`** — writes HTML and opens browser.
 
-Uses `viewer.html` as template. Three.js loaded from CDN.
+Uses `viewer.html` as template. Three.js loaded from CDN (acceptable for a dev tool; if reused for the physical device display later, bundle a local copy).
 
 ### `sim/runner.py` — CLI Entry Point
 
@@ -208,6 +208,12 @@ All physics tests use magpylib directly (not mocked) — the analytical solution
 3. Can the vertical traveling wave overcome gravity in oil? In air? What `Δφ_vert` is needed?
 4. What rotation frequency gives the best "magical floating" visual?
 5. How does orbit radius depend on coil strength vs drag?
+
+## Boundary Conditions
+
+When a particle reaches the vessel wall (radial distance ≥ vessel radius) or top/bottom (z ≤ 0 or z ≥ vessel height), `simulate()` uses elastic reflection — the velocity component normal to the boundary is reversed. This keeps the simulation running and lets us observe whether the particle settles into a stable orbit or repeatedly hits the wall (which indicates parameter ranges that don't work).
+
+The trajectory metadata records wall collision count and timestamps for analysis.
 
 ## Simplifications and Limitations
 
