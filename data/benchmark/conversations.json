@@ -1,0 +1,972 @@
+[
+  {
+    "id": "bench_001",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "Did you have lunch yet?"},
+      {"speaker": "B", "text": "Yeah, just a sandwich."},
+      {"speaker": "A", "text": "Nice, same here."}
+    ],
+    "expected_score": 2,
+    "rationale": "Pure logistics, zero intellectual content. As mundane as conversation gets.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_002",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "The weather has been terrible this week."},
+      {"speaker": "B", "text": "I know, it rained every single day."},
+      {"speaker": "A", "text": "They say the weekend will be better though."},
+      {"speaker": "B", "text": "Let's hope so."}
+    ],
+    "expected_score": 3,
+    "rationale": "Weather small talk with zero insight, no pivot to anything meaningful.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_003",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "Did you watch the game last night?"},
+      {"speaker": "B", "text": "Yes! Can you believe that last-minute goal?"},
+      {"speaker": "A", "text": "Incredible. The striker has been on fire this season."},
+      {"speaker": "B", "text": "He really has. They might actually win the league."},
+      {"speaker": "A", "text": "I think so too."}
+    ],
+    "expected_score": 8,
+    "rationale": "Sports small talk. Engaged and enjoyable but purely surface-level opinion trading.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_004",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "You really should be investing your savings."},
+      {"speaker": "B", "text": "Yeah, you're right. I should probably buy some stocks or something."},
+      {"speaker": "A", "text": "Real estate is a good investment too."},
+      {"speaker": "B", "text": "Totally. I've heard buying an apartment is always a safe bet."}
+    ],
+    "expected_score": 10,
+    "rationale": "Generic financial advice with no specifics, no analysis, no personal context. This is the example from the spec.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_005",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "Communication is so important in a relationship."},
+      {"speaker": "B", "text": "Absolutely. You have to talk to each other."},
+      {"speaker": "A", "text": "And be honest."},
+      {"speaker": "B", "text": "Yes, honesty is the foundation of everything."}
+    ],
+    "expected_score": 9,
+    "rationale": "Truisms about relationships stated without any personal grounding or specific insight.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_006",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "AI is really changing everything these days."},
+      {"speaker": "B", "text": "Yeah, ChatGPT is pretty wild."},
+      {"speaker": "A", "text": "It's going to disrupt a lot of jobs."},
+      {"speaker": "B", "text": "For sure. It's both exciting and scary."}
+    ],
+    "expected_score": 12,
+    "rationale": "Vague AI-hype conversation. Shares a popular sentiment but adds no analytical depth or specificity.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_007",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "Do you think life has meaning?"},
+      {"speaker": "B", "text": "I think you have to make your own meaning."},
+      {"speaker": "A", "text": "That's what I believe too. Everyone has to find their own path."},
+      {"speaker": "B", "text": "Exactly. There's no one-size-fits-all answer."}
+    ],
+    "expected_score": 14,
+    "rationale": "Existential topic but handled with pure clichés. The question has depth, the answers don't.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_008",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "I've been trying to get more sleep lately."},
+      {"speaker": "B", "text": "Same, I read that eight hours is really important."},
+      {"speaker": "A", "text": "I try to go to bed by ten but the phone is always there."},
+      {"speaker": "B", "text": "Yeah the blue light is really bad. I put mine on night mode."},
+      {"speaker": "A", "text": "Maybe I should try that."}
+    ],
+    "expected_score": 18,
+    "rationale": "Relatable health topic with slightly practical detail (night mode), but stays firmly in lifestyle-tip territory.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_009",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "I've been thinking about opening a stock account."},
+      {"speaker": "B", "text": "You should look into index funds. They outperform most active funds over time."},
+      {"speaker": "A", "text": "I've heard that. Something like an S&P 500 ETF?"},
+      {"speaker": "B", "text": "Exactly. Lower fees, less risk from individual company failures."},
+      {"speaker": "A", "text": "Makes sense. I'll look into VWCE or something similar for a EU-based portfolio."}
+    ],
+    "expected_score": 35,
+    "rationale": "Getting concrete — mentions specific funds and European context. More informative than generic advice but still fairly well-trodden personal finance territory.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_010",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "My partner and I had a big fight last night over nothing."},
+      {"speaker": "B", "text": "What happened?"},
+      {"speaker": "A", "text": "She got upset because I forgot to message when I was going to be late. But I think she overreacted."},
+      {"speaker": "B", "text": "Could be, but sometimes the thing isn't the real thing. Like, was she also just tired or stressed?"},
+      {"speaker": "A", "text": "Actually... she had a tough week at work. I hadn't thought about that."},
+      {"speaker": "B", "text": "Yeah, maybe the message thing was just the trigger, not the cause."},
+      {"speaker": "A", "text": "That's a good way to think about it."}
+    ],
+    "expected_score": 42,
+    "rationale": "Real conflict with a moment of genuine insight — the trigger vs. cause distinction. Specific and grounded, not platitudes.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_011",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "We rewrote our API gateway last quarter and it was a nightmare."},
+      {"speaker": "B", "text": "In what sense? Tech debt, team alignment, or timeline?"},
+      {"speaker": "A", "text": "All three, honestly. We underestimated the number of undocumented clients hitting the old endpoints."},
+      {"speaker": "B", "text": "Classic. We did the same thing. Did you do a traffic shadow period?"},
+      {"speaker": "A", "text": "Not long enough. Two weeks, but some clients only hit quarterly billing endpoints. We didn't catch them until go-live."},
+      {"speaker": "B", "text": "Painful. We ended up keeping the old endpoints alive for six months just to be safe."}
+    ],
+    "expected_score": 52,
+    "rationale": "Specific engineering post-mortem with concrete failure mode (undocumented quarterly endpoints). Practitioners discussing real experience, not theory.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_012",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "I've been reading about Stoicism. Marcus Aurelius."},
+      {"speaker": "B", "text": "Good stuff. Which part spoke to you?"},
+      {"speaker": "A", "text": "The idea that you can't control external events, only your response. But I find it hard to actually apply."},
+      {"speaker": "B", "text": "Yeah, I think there's a gap between the intellectual understanding and the embodied practice. Like, you need to rehearse the response before the stressful event."},
+      {"speaker": "A", "text": "Pre-mortem as a daily practice almost."},
+      {"speaker": "B", "text": "Exactly. The Stoics called it premeditatio malorum. Visualize the bad outcome in advance so it doesn't own you when it arrives."}
+    ],
+    "expected_score": 55,
+    "rationale": "Actual philosophical engagement — specific text, specific concept, named technique (premeditatio malorum). Moving from theory to application.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_013",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "I'm looking at doing a buy-to-let in Bordeaux."},
+      {"speaker": "B", "text": "Which arrondissement? The market is really fragmented there."},
+      {"speaker": "A", "text": "Between the Chartrons and Bacalan. Chartrons is already priced in but Bacalan is still undervalued relative to the infrastructure investment coming."},
+      {"speaker": "B", "text": "The tram extension?"},
+      {"speaker": "A", "text": "Exactly. Line B extension to the Bassins à Flots is priced in, but the new cycle infrastructure and the Darwin project spillover isn't fully reflected yet. My read is 3-4 years for full price discovery."},
+      {"speaker": "B", "text": "What's your yield assumption net of charges?"},
+      {"speaker": "A", "text": "About 4.1% gross, probably 3.0% net after taxe foncière and co-ownership fees. Not spectacular, but the capital gain thesis is the primary play."}
+    ],
+    "expected_score": 72,
+    "rationale": "Highly specific: named neighborhoods, named infrastructure projects, price discovery timeline, yield math. Real analytical depth on a concrete situation.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_014",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "We ran into an interesting problem with our LLM eval pipeline."},
+      {"speaker": "B", "text": "What kind?"},
+      {"speaker": "A", "text": "When we use GPT-4 to evaluate GPT-4 outputs, the scores cluster around 7 out of 10. Almost no variance. The model is biased toward its own outputs."},
+      {"speaker": "B", "text": "That's the self-preference problem. Did you try using a different model as the judge?"},
+      {"speaker": "A", "text": "Yes, Claude 3 Sonnet as the judge gave much more differentiated scores but also penalized longer outputs more. Different bias, not no bias."},
+      {"speaker": "B", "text": "You probably need a panel of judges and throw out the statistical outlier. Or build a rubric so the judge is evaluating criterion by criterion rather than holistically."},
+      {"speaker": "A", "text": "We went with the rubric approach. Broke it down into factual accuracy, helpfulness, conciseness, tone. Variance went up significantly."},
+      {"speaker": "B", "text": "The rubric approach also makes the bias interpretable — if Sonnet consistently marks down on 'conciseness', you can flag and correct for that."}
+    ],
+    "expected_score": 74,
+    "rationale": "Specific ML engineering problem (LLM self-preference bias in evaluation), concrete solutions tried, and a useful meta-insight about making bias interpretable. Practitioners at work.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_015",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "My father and I haven't talked in three years."},
+      {"speaker": "B", "text": "What happened?"},
+      {"speaker": "A", "text": "Long story. He was critical my whole childhood — never overtly abusive, but there was this baseline contempt for my choices. When I left a stable job to start a company, he said I was being irresponsible. We had a big fight and I just... stopped."},
+      {"speaker": "B", "text": "How do you feel about it now?"},
+      {"speaker": "A", "text": "Conflicted. I understand him better now — he grew up poor, security was everything, he was trying to protect me in his own way. But understanding the origin of something doesn't automatically make it okay."},
+      {"speaker": "B", "text": "That's a really mature place to land. A lot of people either demonize or excuse."},
+      {"speaker": "A", "text": "I'm still not sure what to do with it. I don't want to pretend nothing happened, but I also don't want to let it define the rest of my life."}
+    ],
+    "expected_score": 65,
+    "rationale": "Deep, emotionally honest conversation. Specific conflict, genuine self-reflection, nuanced framing (understanding ≠ excusing). Real human complexity.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_016",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "I've started cooking at home more. Trying to eat better."},
+      {"speaker": "B", "text": "Good for you. What kind of things are you making?"},
+      {"speaker": "A", "text": "Mostly simple stuff. Pasta, stir fries."},
+      {"speaker": "B", "text": "It's really not that hard when you get into the habit."},
+      {"speaker": "A", "text": "Yeah, the hardest part is just planning ahead."}
+    ],
+    "expected_score": 20,
+    "rationale": "Relatable lifestyle topic with minor practical observation, but no real insight or depth.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_017",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "I've been thinking about the hard problem of consciousness."},
+      {"speaker": "B", "text": "Chalmers' framing?"},
+      {"speaker": "A", "text": "Yes. The question of why any physical process gives rise to subjective experience at all. The explanatory gap."},
+      {"speaker": "B", "text": "I find the illusionist responses unsatisfying. Frankish essentially argues the gap itself is an illusion — that there's no real explanandum. But that feels like declaring the problem solved by redefining it away."},
+      {"speaker": "A", "text": "Exactly. It's the philosophical equivalent of a compiler warning you flag as 'won't fix'. You haven't resolved the underlying issue."},
+      {"speaker": "B", "text": "I keep coming back to panpsychism not because I believe it but because I can't find a principled refutation that doesn't also refute the existence of experience entirely."},
+      {"speaker": "A", "text": "That's the uncomfortable position: it's a bad theory that's less bad than the alternatives."}
+    ],
+    "expected_score": 78,
+    "rationale": "Genuine philosophical engagement at a high level. Named thinkers, specific positions, original analogies (compiler warning). Two people who actually understand the material.",
+    "edge_case_type": "common_topic_deep_treatment"
+  },
+  {
+    "id": "bench_018",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "I'm using a SCI with a renovation partner on my next deal."},
+      {"speaker": "B", "text": "What structure exactly?"},
+      {"speaker": "A", "text": "50/50 SCI IR. He brings the renovation capacity, I bring the capital and handle the admin and legal. We flip or rent depending on the market at completion."},
+      {"speaker": "B", "text": "What was ROI on the last one?"},
+      {"speaker": "A", "text": "About 28% net of all costs over 14 months. Not annualized — real return. The renovation budget came in 12% under estimate because he sourced materials directly."},
+      {"speaker": "B", "text": "What's the main risk you see on this model going forward?"},
+      {"speaker": "A", "text": "Partner dependency and materials inflation. If he gets sick or has a family issue, the renovation timeline blows up and so does the deal. I'm thinking about drafting a more explicit substitution clause in the SCI statuts."}
+    ],
+    "expected_score": 76,
+    "rationale": "Specific, actionable real estate structure discussion — close to the example in the spec. Concrete numbers, named legal structure, identified risks with proposed mitigations.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_019",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "I want to add machine learning to my app."},
+      {"speaker": "B", "text": "What kind of problem are you trying to solve?"},
+      {"speaker": "A", "text": "Recommend products to users based on their behavior."},
+      {"speaker": "B", "text": "That's a recommendation system. Collaborative filtering or content-based?"},
+      {"speaker": "A", "text": "I'm not sure of the difference."},
+      {"speaker": "B", "text": "Collaborative filtering is 'users like you also bought', content-based is 'this item is similar to things you liked'."},
+      {"speaker": "A", "text": "Okay, probably the first one."}
+    ],
+    "expected_score": 28,
+    "rationale": "Educational exchange with accurate content but entirely introductory. No depth, no problem-specific nuance.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_020",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "I've been trying to get back into running."},
+      {"speaker": "B", "text": "How far are you going?"},
+      {"speaker": "A", "text": "Just 3-4k right now. I had a knee injury last year so I'm being careful."},
+      {"speaker": "B", "text": "What kind of injury?"},
+      {"speaker": "A", "text": "Patellar tendinopathy. The physio had me doing eccentric loading — slow-descent squats — and it worked really well, but I stopped when it felt better and now I'm worried about going back too fast."},
+      {"speaker": "B", "text": "The maintenance protocol is actually important with tendon issues. The tendon remodels with continued loading but regresses without it. Your instinct to be careful is right but the solution is controlled continued loading, not rest."},
+      {"speaker": "A", "text": "That's actually exactly what my physio said. I just need to trust the process."}
+    ],
+    "expected_score": 45,
+    "rationale": "Specific medical condition, correct clinical terminology, accurate explanation of tendon physiology. More substantive than a typical health chat.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_021",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "Is it ethical to have children given climate change?"},
+      {"speaker": "B", "text": "I think everyone should make that choice for themselves."},
+      {"speaker": "A", "text": "Sure, but is it a defensible choice from an ethical standpoint?"},
+      {"speaker": "B", "text": "I mean, life is precious, so yes."},
+      {"speaker": "A", "text": "That's kind of circular though — you're assuming the value of life to justify creating life."},
+      {"speaker": "B", "text": "I guess. It's complicated."}
+    ],
+    "expected_score": 32,
+    "rationale": "Interesting topic, one good philosophical observation (circular reasoning), but interlocutor shuts down quickly. Potential for depth, not achieved.",
+    "edge_case_type": "novel_topic_shallow_treatment"
+  },
+  {
+    "id": "bench_022",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "We deployed to Kubernetes last month."},
+      {"speaker": "B", "text": "How's it going?"},
+      {"speaker": "A", "text": "The operational complexity is real. Three of us can manage it, but the learning curve for the rest of the team is steep."},
+      {"speaker": "B", "text": "What's your biggest operational pain point?"},
+      {"speaker": "A", "text": "Probably observability. We have Prometheus and Grafana set up but we don't have good alerting. We're basically watching dashboards reactively."},
+      {"speaker": "B", "text": "You need to shift to anomaly-based alerting rather than threshold-based. Threshold alerting in a Kubernetes environment produces either too many false positives or catches things after it's too late."},
+      {"speaker": "A", "text": "We tried anomaly detection with Grafana's ML feature but it generated noise on anything with weekly seasonality — weekends look like anomalies."},
+      {"speaker": "B", "text": "You need a model that handles seasonality. Prophet from Meta works well for that. You could run it as a sidecar service and have it feed alert conditions."}
+    ],
+    "expected_score": 60,
+    "rationale": "Concrete operational problem (Kubernetes alerting), specific tools discussed, identified failure mode (seasonality), actionable solution proposed.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_023",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "I've been seeing a therapist."},
+      {"speaker": "B", "text": "How's that going?"},
+      {"speaker": "A", "text": "Good. We're doing EMDR for some old stuff from my childhood."},
+      {"speaker": "B", "text": "I've heard of it. What's it like?"},
+      {"speaker": "A", "text": "Weird, honestly. You're asked to hold a disturbing memory while doing bilateral stimulation — like following a light with your eyes. The memory kind of... loses its charge over time. Like it gets filed differently."},
+      {"speaker": "B", "text": "Does the content change or just how it feels?"},
+      {"speaker": "A", "text": "Both, sort of. Some details shift or blur. And the emotional response goes from overwhelming to manageable. My therapist says it's like the memory moves from 'working memory' to 'long-term storage' where it can be processed properly."},
+      {"speaker": "B", "text": "That's interesting. So the distress is partly a storage problem, not just a content problem."},
+      {"speaker": "A", "text": "Yes, that's the model. The traumatic memory is 'frozen' in an unprocessed state. EMDR unsticks it."}
+    ],
+    "expected_score": 62,
+    "rationale": "Specific therapeutic modality explained with accuracy and personal experience. Genuine introspective depth, clear articulation of mechanism.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_024",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "Crypto is the future of money."},
+      {"speaker": "B", "text": "Some cryptocurrencies might play a role but I think that's too broad."},
+      {"speaker": "A", "text": "Bitcoin at least. It's digital gold."},
+      {"speaker": "B", "text": "The store of value argument has merit but it's not settled. Gold has 5000 years of track record; Bitcoin has 15."},
+      {"speaker": "A", "text": "Fair point. I still think the decentralization is valuable."},
+      {"speaker": "B", "text": "Decentralization from what though? If your threat model is Western government hyperinflation, most people in the West should probably be more worried about other things."}
+    ],
+    "expected_score": 40,
+    "rationale": "Actual back-and-forth with pushback and a sharp observation about threat modeling. Not deep but better than surface-level crypto cheerleading.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_025",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "I've been thinking about Gödel's incompleteness theorems in relation to AI alignment."},
+      {"speaker": "B", "text": "In what sense?"},
+      {"speaker": "A", "text": "If any sufficiently powerful formal system contains true statements it can't prove, and if we try to specify human values as a formal system, there will always be value statements the system can't adjudicate from within."},
+      {"speaker": "B", "text": "That's an interesting angle but I'd push back on the mapping. Gödel's result applies to axiomatic systems of arithmetic; value systems don't obviously have the same structure."},
+      {"speaker": "A", "text": "Fair — it's more of an analogy than a strict reduction. But the spirit is that any finitely specifiable value function will have edge cases that require judgment outside the system."},
+      {"speaker": "B", "text": "That I find more plausible. It's essentially the argument that you can't fully specify ethics in advance — you need something like virtue or practical wisdom that can handle novel cases."},
+      {"speaker": "A", "text": "Aristotle's phronesis as alignment strategy. Teach the model to be wise rather than specify every rule."},
+      {"speaker": "B", "text": "Which is exactly what RLHF is trying to do, imperfectly. Instill judgment, not just rules."}
+    ],
+    "expected_score": 82,
+    "rationale": "Original cross-domain synthesis (Gödel + AI alignment), productive pushback on the analogy, connects ancient philosophy to modern ML. Both participants are engaged and adding value.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_026",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "I gave myself a rule: no new frameworks for six months."},
+      {"speaker": "B", "text": "Hah. What prompted that?"},
+      {"speaker": "A", "text": "I looked at my commit history and realized I'd spent more time setting up tooling than actually shipping product. Three frameworks in two months."},
+      {"speaker": "B", "text": "The ratchet of abstraction. Each framework promises to eliminate the thing that annoyed you about the last one."},
+      {"speaker": "A", "text": "And it does, briefly, until the seams of the new one start showing."},
+      {"speaker": "B", "text": "I think the meta-lesson is that the problem isn't the framework, it's that you don't know what you're building well enough yet. Frameworks freeze your assumptions."},
+      {"speaker": "A", "text": "That's exactly right. I should have been building with the wrong tool a little longer. The friction would have told me what I actually needed."}
+    ],
+    "expected_score": 58,
+    "rationale": "Specific professional insight about engineering decision-making. Original observations (friction as signal, frameworks freeze assumptions). Grounded in real experience.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_027",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "How's things?"},
+      {"speaker": "B", "text": "Good, busy. Work is crazy."},
+      {"speaker": "A", "text": "Tell me about it."},
+      {"speaker": "B", "text": "Yeah, same old same old."},
+      {"speaker": "A", "text": "Cool cool."}
+    ],
+    "expected_score": 4,
+    "rationale": "Social grooming, no actual communication happening. Pure phatic exchange.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_028",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "I'm restructuring my portfolio ahead of the rate environment."},
+      {"speaker": "B", "text": "What's your current duration exposure?"},
+      {"speaker": "A", "text": "Too long. I had a barbell strategy — short treasuries and long bonds — but the long end got hit. I'm rotating toward shorter duration and adding TIPS for the inflationary scenario."},
+      {"speaker": "B", "text": "What's your inflation view? Persistent re-acceleration or the disinflation trend continues?"},
+      {"speaker": "A", "text": "I think structural: fiscal deficits, reshoring, demographic-driven labor tightness. Not Weimar, but not 2% as the equilibrium either. I'm targeting something like 3-4% as a 5-year base case."},
+      {"speaker": "B", "text": "In that scenario, real assets make sense. Have you looked at commodity equities as a partial inflation hedge alongside TIPS?"},
+      {"speaker": "A", "text": "Yes. I have a small allocation to diversified miners. But I'm wary of the China demand dependency — their property sector deflation is still playing out and that's a big materials demand driver."}
+    ],
+    "expected_score": 73,
+    "rationale": "Sophisticated macro-finance discussion. Specific instruments, named strategies, quantified views, multi-factor analysis. Practitioners talking at high level.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_029",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "I've been thinking about moving cities."},
+      {"speaker": "B", "text": "Where to?"},
+      {"speaker": "A", "text": "Lyon or Bordeaux. I'm tired of Paris but I want to stay in France."},
+      {"speaker": "B", "text": "What's driving it?"},
+      {"speaker": "A", "text": "Quality of life, honestly. I've been here twelve years and the density has worn on me. I want a 20-minute commute and a garden."},
+      {"speaker": "B", "text": "Lyon has better public transport but Bordeaux has better weather and a more chill vibe. Depends whether you care about getting around without a car."},
+      {"speaker": "A", "text": "I'd buy a car if I moved. But the job market is my bigger concern — my field is Paris-heavy."},
+      {"speaker": "B", "text": "Remote work has changed that a lot. A lot of Paris tech companies will let you go fully remote now. The calculation is different than five years ago."}
+    ],
+    "expected_score": 30,
+    "rationale": "Practical and relatable with some genuine considerations, but stays in the realm of well-trodden life-decision discussion. No unusual insight.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_030",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "We've been running a feature flag system for two years and it's become a liability."},
+      {"speaker": "B", "text": "Technical debt from flags that never get cleaned up?"},
+      {"speaker": "A", "text": "Exactly. We have 140 flags. About 20 are actively managed. The other 120 are either permanently on, permanently off, or nobody knows. And removing them is scary because you don't know what's load-bearing."},
+      {"speaker": "B", "text": "What's your usage tracking situation?"},
+      {"speaker": "A", "text": "We log flag evaluations to a data warehouse but nobody owns the cleanup process. There's no threshold for 'this flag has been at 100% for 6 months, please delete'."},
+      {"speaker": "B", "text": "You need a flag lifecycle policy — a TTL baked in at creation time. GitHub does this: flags have an expiry date set when created and engineers get automated reminders. The flag owner has to actively renew or it gets disabled."},
+      {"speaker": "A", "text": "We've talked about that but the resistance is 'what if we need to roll back'. The fear of rollback is what's keeping zombie flags alive."},
+      {"speaker": "B", "text": "That fear is a proxy for lack of confidence in the release process. The flags are a crutch because the deployment pipeline isn't trusted. Solve the underlying thing."}
+    ],
+    "expected_score": 67,
+    "rationale": "Highly specific engineering ops problem with a sharp diagnosis at the end (flags as symptom of untrusted deployment pipeline). Real insight, not just description.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_031",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "What do you think happens after we die?"},
+      {"speaker": "B", "text": "I think it's just nothing. Like before you were born."},
+      {"speaker": "A", "text": "That's what I think too."},
+      {"speaker": "B", "text": "It's a bit scary but also kind of peaceful."},
+      {"speaker": "A", "text": "Yeah. Makes you appreciate life more."}
+    ],
+    "expected_score": 16,
+    "rationale": "Death topic handled with one-word answers and no engagement. A deep question left shallow.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_032",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "My best friend from university called me out of nowhere last week after five years of silence."},
+      {"speaker": "B", "text": "That must have been strange. What happened between you?"},
+      {"speaker": "A", "text": "An argument over something that felt important at the time and seems trivial now. A misunderstanding about loyalty during a difficult period."},
+      {"speaker": "B", "text": "How did the call go?"},
+      {"speaker": "A", "text": "Really well, actually. We talked for three hours. And the weird thing was — the friendship just... resumed. Like picking up a book you put down. Five years of gap but the voice was the same."},
+      {"speaker": "B", "text": "That tells you something about what that relationship actually is. Some friendships are time-sensitive, some are time-invariant."},
+      {"speaker": "A", "text": "That's a good way to put it. I've never thought about it that way, but yes — certain relationships have a different structure."},
+      {"speaker": "B", "text": "The ones that survive the gap are usually the ones built on who you both fundamentally are rather than shared circumstance. They require less maintenance because they don't depend on proximity."}
+    ],
+    "expected_score": 60,
+    "rationale": "Warm and specific personal story with a genuinely insightful distinction (time-sensitive vs time-invariant friendships). Elevated above anecdote.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_033",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "I should really save more money."},
+      {"speaker": "B", "text": "Same, I keep meaning to."},
+      {"speaker": "A", "text": "It's just hard at the end of the month."},
+      {"speaker": "B", "text": "Yeah, nothing left over."},
+      {"speaker": "A", "text": "One day I'll sort it out."}
+    ],
+    "expected_score": 5,
+    "rationale": "Mutual complaint with zero insight, no analysis, no action. Purely venting.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_034",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "I've been thinking about the energy cost of training large models."},
+      {"speaker": "B", "text": "It's significant. A GPT-4 scale training run is reportedly in the hundreds of MWh."},
+      {"speaker": "A", "text": "And yet we're deploying smaller models for inference at vast scale. Is the inference cost now larger in aggregate than the training cost?"},
+      {"speaker": "B", "text": "Almost certainly. Training is a one-time cost; inference is continuous and scales with users. For a popular model, the daily inference cost probably exceeds the training cost within weeks of launch."},
+      {"speaker": "A", "text": "Which means the environmental calculation is dominated by inference efficiency, not training efficiency. The work on model quantization and distillation has more environmental impact than reducing the training run."},
+      {"speaker": "B", "text": "Exactly. And yet all the discourse is about training compute. I think it's because training is a visible headline number; inference is distributed and invisible."},
+      {"speaker": "A", "text": "There's a policy implication: regulations targeting training compute are attacking the smaller part of the problem."}
+    ],
+    "expected_score": 70,
+    "rationale": "Original and counterintuitive insight (inference > training cost in aggregate). Concrete reasoning, policy implication. Not the typical AI debate framing.",
+    "edge_case_type": "common_topic_deep_treatment"
+  },
+  {
+    "id": "bench_035",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "I started waking up at 5am every day."},
+      {"speaker": "B", "text": "Why?"},
+      {"speaker": "A", "text": "It started as a productivity thing but turned into something different. The house is silent. The city is silent. There's this quality of time that doesn't exist later in the day — it feels uncontested."},
+      {"speaker": "B", "text": "Uncontested how?"},
+      {"speaker": "A", "text": "Nobody wants anything from you yet. No notifications, no social obligations. You're the first version of yourself that day, before you've been shaped by everyone else's needs."},
+      {"speaker": "B", "text": "That's interesting — the idea that your sense of self through the day is partly a response to others. The early morning version is the closest to the baseline."},
+      {"speaker": "A", "text": "Yes. And I've found that what I choose to do in that window is more revealing of what I actually care about than anything else in my schedule."}
+    ],
+    "expected_score": 56,
+    "rationale": "What starts as a lifestyle anecdote becomes a genuine reflection on self and social influence. The 'uncontested time' framing is original and interesting.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_036",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "I've realized I have a pattern: I get very close with someone, then at a certain point I find reasons to pull away."},
+      {"speaker": "B", "text": "What happens at that certain point?"},
+      {"speaker": "A", "text": "I'm not entirely sure. Something shifts — it's not that I like them less. It's more like the intimacy starts to feel... dangerous."},
+      {"speaker": "B", "text": "In what sense dangerous?"},
+      {"speaker": "A", "text": "Like if they really knew me and then left, it would be worse than if I kept a distance. I think I'm managing the downside."},
+      {"speaker": "B", "text": "Attachment theory has a name for that. Anxious attachment with avoidant coping — you want connection but preemptively withdraw to avoid the possibility of rejection."},
+      {"speaker": "A", "text": "That fits uncomfortably well. The strategy protects me from being left but also guarantees I never get what I actually want."},
+      {"speaker": "B", "text": "Yes — the defense becomes the cause of the very thing it's defending against. You never get rejected because you never give anyone the chance to truly know you, but you're also always somewhat alone."},
+      {"speaker": "A", "text": "I don't know what to do with that."},
+      {"speaker": "B", "text": "You don't have to do anything with it right now. Knowing the pattern is the beginning."}
+    ],
+    "expected_score": 71,
+    "rationale": "Deep psychological self-examination with specific named mechanism. The person is genuinely working something out in real time. Emotionally accurate and substantive.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_037",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "Do you think free will is real?"},
+      {"speaker": "B", "text": "I lean toward compatibilism."},
+      {"speaker": "A", "text": "What does that mean?"},
+      {"speaker": "B", "text": "That free will and determinism can both be true. Free will is about acting according to your own desires and reasoning rather than external compulsion — it doesn't require that you could have done otherwise in some deep metaphysical sense."},
+      {"speaker": "A", "text": "That sounds like it redefines free will rather than defending it."},
+      {"speaker": "B", "text": "That's the hard reductionist's objection. But I think it's the right definition. If 'free will' requires that you could have literally chosen differently given identical conditions, that's a strange requirement that even our folk intuition doesn't actually rely on."},
+      {"speaker": "A", "text": "I guess. I find it a bit unsatisfying but I don't have a better answer."},
+      {"speaker": "B", "text": "That's probably where most honest philosophers land. Compatibilism is less exciting than libertarian free will but it's what the evidence actually supports."}
+    ],
+    "expected_score": 50,
+    "rationale": "Accurate, clear philosophical exchange. Competent presentation of compatibilism with good pushback. Solid but not exceptionally original.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_038",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "I've been using cursor for a month now."},
+      {"speaker": "B", "text": "How has it changed your workflow?"},
+      {"speaker": "A", "text": "The interesting effect is it's shifted where my bottlenecks are. Typing was never my bottleneck, thinking was. Now the thinking bottleneck is exposed more clearly because the mechanical part is faster."},
+      {"speaker": "B", "text": "That's a good observation. It's like a profiler for your development process."},
+      {"speaker": "A", "text": "Exactly. And it's also revealed where my mental models are vague. When I can specify something precisely enough for the AI to generate it, I had a good mental model. When the output is wrong in interesting ways, my model was fuzzy."},
+      {"speaker": "B", "text": "So AI-assisted coding is also a debugging tool for your own understanding."},
+      {"speaker": "A", "text": "Yes. And that's a use case that nobody talks about."}
+    ],
+    "expected_score": 63,
+    "rationale": "Original insight about AI coding tools as a diagnostic tool for mental models. Not the typical 'is it good or bad' framing — genuine observation from practice.",
+    "edge_case_type": "novel_but_shallow_first_impression"
+  },
+  {
+    "id": "bench_039",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "I've been thinking about how to structure generational wealth transfer."},
+      {"speaker": "B", "text": "In what time horizon?"},
+      {"speaker": "A", "text": "I have two kids, seven and four. I want to set something up now that compounds over 30 years without being immediately accessible — I don't want to hand them money, I want to give them capital that requires engagement."},
+      {"speaker": "B", "text": "Interesting constraint. A PEA would hit the tax-free ceiling too fast. A capitalization contract with governance rules?"},
+      {"speaker": "A", "text": "I've been looking at a family SCI combined with a pacte Dutreil for eventually transferring business assets. But I don't own a business."},
+      {"speaker": "B", "text": "Pacte Dutreil requires qualifying business assets so that doesn't work as a standalone. You could create a holding structure and seed it — but you'd need actual operational activity to maintain the qualification."},
+      {"speaker": "A", "text": "What about a life insurance policy with a 20-year lock and a clause that releases tranches tied to milestones — degree, first investment, first business?"},
+      {"speaker": "B", "text": "That's more straightforward and actually achieves the 'requires engagement' goal more directly than the SCI route. The complexity of SCI governance for young children creates its own problems."}
+    ],
+    "expected_score": 77,
+    "rationale": "Sophisticated French tax/wealth planning discussion. Named instruments, genuine problem-solving, productive iteration to a better solution. Very specific.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_040",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "I think the self is an illusion."},
+      {"speaker": "B", "text": "Who's having the illusion?"},
+      {"speaker": "A", "text": "Hmm. I hadn't thought about it that way."},
+      {"speaker": "B", "text": "It's the standard objection. The claim 'the self is an illusion' requires a subject to whom the illusion appears. You can't eliminate the subject by asserting that its experiences are illusory."},
+      {"speaker": "A", "text": "But maybe the illusion is that there's a stable, continuous self. A narrative the brain tells about a much messier process."},
+      {"speaker": "B", "text": "That version is more defensible — the illusion of continuity and coherence, not the illusion of any experience whatsoever. Hume's bundle theory, Parfit on personal identity."},
+      {"speaker": "A", "text": "What does Parfit say?"},
+      {"speaker": "B", "text": "That personal identity isn't what matters. What matters is psychological continuity — roughly, the overlap of memories, intentions, beliefs. The question 'will the person tomorrow be me?' is less important than 'what will that person be like?'"},
+      {"speaker": "A", "text": "That has some practical implications. Less self-concern, more pattern-concern."},
+      {"speaker": "B", "text": "Yes — Parfit thought it should dissolve a lot of existential anxiety. And he claimed discovering it genuinely changed how he experienced his life."}
+    ],
+    "expected_score": 72,
+    "rationale": "Good philosophical dialogue — corrects a sloppy initial claim, introduces Parfit properly, ends with a real-world implication. Educated and substantive.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_041",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "I quit social media six months ago."},
+      {"speaker": "B", "text": "How is it?"},
+      {"speaker": "A", "text": "Better than I expected in some ways and weird in others. I thought I'd feel out of the loop, but I don't really miss the content. What I miss is the habit — the reach for the phone in an idle moment."},
+      {"speaker": "B", "text": "Did you replace the habit with something?"},
+      {"speaker": "A", "text": "Badly. I read more, but I also just stare into space more. And I've noticed that the staring-into-space time is actually useful — a lot of things I was avoiding thinking about have now surfaced because there's no escape hatch."},
+      {"speaker": "B", "text": "That's interesting. The phone was functioning as an anxiety management tool."},
+      {"speaker": "A", "text": "Yes. And the anxieties didn't go away when I removed it — they just became more visible, which is maybe the first step to dealing with them."},
+      {"speaker": "B", "text": "Though there's a difference between 'visible' and 'resolved'. Did any of them resolve?"},
+      {"speaker": "A", "text": "A couple. One was work-related — a conversation I'd been avoiding. I finally had it. The others are still just visible."}
+    ],
+    "expected_score": 57,
+    "rationale": "Thoughtful personal reflection with a real observation (phone as anxiety escape hatch, boredom forcing suppressed thoughts to surface). Honest about what changed and what didn't.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_042",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "I think the software industry has a collective action problem around security."},
+      {"speaker": "B", "text": "How so?"},
+      {"speaker": "A", "text": "Security investments are a cost to the individual company but a benefit distributed across the ecosystem. A company that invests heavily in security makes the whole internet slightly safer, but captures very little of that value themselves."},
+      {"speaker": "B", "text": "And the breach costs are often externalized too — user data gets exposed but the company's stock barely moves."},
+      {"speaker": "A", "text": "Exactly. So the rational private incentive is to underinvest relative to the social optimum. It's a textbook externality."},
+      {"speaker": "B", "text": "Which suggests regulation is the right tool, not market pressure. The GDPR fines were actually significant enough to change behavior."},
+      {"speaker": "A", "text": "But GDPR was designed for data privacy, not security per se. We don't have a GDPR equivalent for breach prevention and remediation — the NIS2 directive is the closest but enforcement is fragmented."},
+      {"speaker": "B", "text": "And there's a jurisdictional problem. The company can be anywhere; the users affected are everywhere. You need coordination across multiple regulatory regimes."}
+    ],
+    "expected_score": 68,
+    "rationale": "Original application of economic externality theory to software security. Named specific regulation, specific gaps. Elevates industry topic to structural analysis.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_043",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "My parents want me to move back closer to them."},
+      {"speaker": "B", "text": "What do you want?"},
+      {"speaker": "A", "text": "I don't know. Part of me feels guilty, part of me feels like I've been building my own life for fifteen years and I shouldn't have to give it up."},
+      {"speaker": "B", "text": "Are they having health issues?"},
+      {"speaker": "A", "text": "Not yet. It's more anticipatory. They're 70."},
+      {"speaker": "B", "text": "So you're being asked to make a present sacrifice for a future need that may or may not materialize on any particular timeline."},
+      {"speaker": "A", "text": "Yes. And the emotional weight is asymmetric — they feel this very acutely, I feel it as more of an obligation."},
+      {"speaker": "B", "text": "Which is honest of you to notice. Have you talked to them about what specifically they're worried about?"},
+      {"speaker": "A", "text": "No. I've been avoiding it because I don't want to name the thing we're all dancing around, which is that they're going to need care eventually."},
+      {"speaker": "B", "text": "That conversation has to happen though. Right now you're all optimizing around a problem you haven't defined together."}
+    ],
+    "expected_score": 53,
+    "rationale": "Real family dilemma with emotional honesty and a diagnostic observation (optimizing around an undefined problem). Practical and emotionally grounded.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_044",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "I've been reading about effective altruism."},
+      {"speaker": "B", "text": "What's your take?"},
+      {"speaker": "A", "text": "I'm torn. The core insight — that we should try to do the most good rather than the most convenient good — seems unassailable. But in practice it leads to some uncomfortable conclusions."},
+      {"speaker": "B", "text": "Like?"},
+      {"speaker": "A", "text": "Like that I should probably give more to malaria nets in Africa than to local homelessness causes, because the marginal dollar goes further. Rationally I agree. Psychologically and socially I'm not living that way."},
+      {"speaker": "B", "text": "The 'demandingness objection'. EA essentially requires you to treat your own life as a resource to be optimized for others, which most moral frameworks don't actually demand."},
+      {"speaker": "A", "text": "And there's an epistemics problem too. The models of counterfactual impact are very uncertain. How do I actually know my dollar does more good in Kenya than in my neighborhood?"},
+      {"speaker": "B", "text": "Some EAs would say that uncertainty is an argument for diversifying morally, not for defaulting to proximity. Others bite the bullet and just follow the numbers."},
+      {"speaker": "A", "text": "I bite some of the bullet but not all of it. I give meaningfully to effective causes but I don't have a utilitarian obligation to impoverish myself."},
+      {"speaker": "B", "text": "That's probably where most thoughtful people land. Doing more without doing all is still morally significant."}
+    ],
+    "expected_score": 64,
+    "rationale": "Honest engagement with EA philosophy — acknowledges the gap between intellectual assent and lived practice. Names specific objections correctly. Personal and intellectually honest.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_045",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "Python."},
+      {"speaker": "B", "text": "JavaScript."},
+      {"speaker": "A", "text": "Python is cleaner."},
+      {"speaker": "B", "text": "JavaScript is everywhere."},
+      {"speaker": "A", "text": "Both good points."}
+    ],
+    "expected_score": 6,
+    "rationale": "Programming language debate reduced to single-word assertions. No reasoning, no context, no insight.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_046",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "I've been thinking about the psychological dimension of trading."},
+      {"speaker": "B", "text": "What do you mean?"},
+      {"speaker": "A", "text": "I keep a position longer than I should when it's losing because selling feels like admitting I was wrong. And I close winners too early because locking in a gain feels safer than watching it potentially reverse."},
+      {"speaker": "B", "text": "Loss aversion and the disposition effect. Classic Kahneman and Tversky stuff."},
+      {"speaker": "A", "text": "Yes, I've read Thinking Fast and Slow. Knowing about the bias doesn't seem to make me immune to it."},
+      {"speaker": "B", "text": "Because the bias operates in System 1 — the fast, automatic system. System 2 knowledge doesn't automatically override System 1 responses. You need pre-commitments — rules set in advance when you're not emotionally activated."},
+      {"speaker": "A", "text": "Like a mandatory stop-loss that you set at entry and can't move?"},
+      {"speaker": "B", "text": "Exactly. And a take-profit rule. You remove the decision from the emotional moment by making it in the calm moment. The rule becomes a commitment device against your future emotional self."},
+      {"speaker": "A", "text": "I've tried this but I still override the rules. The System 1 response finds a rationale: 'this case is different'."},
+      {"speaker": "B", "text": "That's where the journal comes in. Track every override, document the rationale, review after the outcome. Make the pattern of rationalization visible to yourself."}
+    ],
+    "expected_score": 66,
+    "rationale": "Specific application of behavioral economics to personal trading. Moves from theory to practical tools. Honest about the gap between knowing and doing.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_047",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "I think I'm falling out of love."},
+      {"speaker": "B", "text": "With your partner?"},
+      {"speaker": "A", "text": "Yes. We've been together six years. Nothing dramatic happened. I just notice I don't feel excited anymore."},
+      {"speaker": "B", "text": "Is this a recent change or a slow fade?"},
+      {"speaker": "A", "text": "Slow. Maybe over the last two years. We're comfortable, which I used to think was a good thing."},
+      {"speaker": "B", "text": "Comfort and connection aren't the same thing. Have you told them?"},
+      {"speaker": "A", "text": "No. I don't know how to say 'I don't have the feeling anymore' without it sounding final. It might not be final — I might be confusing the absence of new-relationship energy with the absence of love."},
+      {"speaker": "B", "text": "That's an important distinction. The activation energy of early love is chemically different from mature attachment. They feel different; they serve different functions."},
+      {"speaker": "A", "text": "So how do you know if it's healthy mature love versus comfortable numbness?"},
+      {"speaker": "B", "text": "One signal: would you be devastated if you lost them, or relieved? Not which you expect to feel — which you actually imagine. It's a useful heuristic."}
+    ],
+    "expected_score": 61,
+    "rationale": "Emotionally honest exploration of a real relationship question. Offers the new-relationship energy vs mature attachment distinction and a practical diagnostic heuristic.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_048",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "I want to tell you about something that changed how I understand time."},
+      {"speaker": "B", "text": "Go ahead."},
+      {"speaker": "A", "text": "My brother died two years ago. Unexpectedly, at 38. And the strangest aftermath was the relationship between the past and the present. He's more real to me now than he was when he was alive, in a way. I think about him constantly. But there's no new present with him, so the entire relationship exists in the past."},
+      {"speaker": "B", "text": "That's a profound observation. The relationship continues in you — in your memory and thinking — but he can no longer participate in it."},
+      {"speaker": "A", "text": "Yes. And I've realized that most of what I thought my relationships consisted of was the accumulated history, the patterns, the sense of them I carry. The new present is only a small fraction of what I experience of someone I love."},
+      {"speaker": "B", "text": "You're describing something close to what Proust was trying to show — that the people we love are largely constructs we build. But he'd say that's not less real; it's a different and in some ways richer form of presence."},
+      {"speaker": "A", "text": "That's comforting and disturbing at the same time. It suggests I never fully knew him — I knew my version of him. But also that he still lives, in a functional sense, in me."},
+      {"speaker": "B", "text": "Which is maybe the most honest version of 'he lives on in your memory'. Not a consolation prize — a real ontological claim."},
+      {"speaker": "A", "text": "I think the grief taught me something I couldn't have learned any other way. That presence is something you co-create, not something given."}
+    ],
+    "expected_score": 88,
+    "rationale": "Life experience distilled into profound philosophical insight. Original observation about love and presence born from real loss. The conversation transforms grief into something close to wisdom. Very rare quality.",
+    "edge_case_type": "life_experience_generating_insight"
+  },
+  {
+    "id": "bench_049",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "Blockchain will revolutionize supply chains."},
+      {"speaker": "B", "text": "I've been hearing that for seven years."},
+      {"speaker": "A", "text": "The technology is finally mature enough."},
+      {"speaker": "B", "text": "The technology wasn't the problem. The incentive problem is that supply chain participants don't want full transparency — they benefit from opacity. The information asymmetry is a feature for them."},
+      {"speaker": "A", "text": "But the efficiency gains—"},
+      {"speaker": "B", "text": "The efficiency gains accrue to the buyer, not the seller. Sellers gain by hiding things. You're asking them to use a system that removes their information advantage."},
+      {"speaker": "A", "text": "That's a really good point. I hadn't thought about who wins and who loses from transparency."},
+      {"speaker": "B", "text": "Technology adoption follows incentives. If the people who need to adopt it don't benefit, it doesn't matter how mature the tech is."}
+    ],
+    "expected_score": 55,
+    "rationale": "One-sided exchange where the pushback reveals genuine structural insight (opacity as a feature, not a bug; incentive mismatch). The corrective observation elevates the whole exchange.",
+    "edge_case_type": "novel_but_shallow_initial_claim"
+  },
+  {
+    "id": "bench_050",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "I've been sitting with a question for months: what would I do differently if I knew I had five years left to live?"},
+      {"speaker": "B", "text": "What have you found?"},
+      {"speaker": "A", "text": "The first pass was obvious things: more time with family, quit the job I tolerate, travel to certain places. But then I sat with it longer and the answer started changing."},
+      {"speaker": "B", "text": "In what direction?"},
+      {"speaker": "A", "text": "I realized most of what I'd do in the five-year scenario, I could do now. There's no actual constraint stopping me — only inertia and the assumption that I have more time to get around to things. The five-year version of me isn't operating under some different freedom. He's just operating with more honesty about limits."},
+      {"speaker": "B", "text": "And what does that tell you about how you're living now?"},
+      {"speaker": "A", "text": "That I've been deferring things by pretending the future is more available than the present. As if there's a queue and my real life starts later."},
+      {"speaker": "B", "text": "The 'rehearsal for life' problem. Living as if you're preparing to live rather than actually living."},
+      {"speaker": "A", "text": "And the five-year thought experiment strips that away. You can't rehearse when you've named the end."},
+      {"speaker": "B", "text": "Seneca had a version of this. Omnia, Lucili, aliena sunt, tempus tantum nostrum est. Everything is borrowed except time — and we treat time as the most inexhaustible thing we have."},
+      {"speaker": "A", "text": "The inversion that hit me was this: the five-year version of me isn't living under a special constraint. The unlimited-time version of me is living under a delusion."},
+      {"speaker": "B", "text": "That's the thing. The question doesn't reveal what you'd do if you were dying. It reveals what you actually want, once you've removed the excuse of infinite deferral."}
+    ],
+    "expected_score": 90,
+    "rationale": "Extended meditation on mortality and self-deception that reaches genuine insight (the unlimited-time version is under a delusion). Named philosophical reference (Seneca), original synthesis, and a real shift in perspective documented in real time. Near the top of the range.",
+    "edge_case_type": "life_changing"
+  },
+  {
+    "id": "bench_051",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "Bitcoin hit 100k."},
+      {"speaker": "B", "text": "Wild times."},
+      {"speaker": "A", "text": "Should I buy?"},
+      {"speaker": "B", "text": "Depends on your horizon."},
+      {"speaker": "A", "text": "Could go higher."},
+      {"speaker": "B", "text": "Could go lower too."}
+    ],
+    "expected_score": 7,
+    "rationale": "Crypto price speculation with platitudes. No analysis, no insight, no information content.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_052",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "I've been learning to play piano at 42."},
+      {"speaker": "B", "text": "How is it?"},
+      {"speaker": "A", "text": "Humbling. There's something specific about learning a physical skill as an adult — you understand everything but your body won't do it. The gap between intellectual knowledge and motor execution is enormous and embarrassing."},
+      {"speaker": "B", "text": "I had the same experience learning to ski at 35. You watch your 8-year-old fly past and feel like a fraud."},
+      {"speaker": "A", "text": "And children don't have the ego problem. They don't mind looking incompetent — they have no prior identity as competent to protect. The learning is cleaner."},
+      {"speaker": "B", "text": "The beginner's mind thing. But I think there's also something the adult gets that the child doesn't — you can trace your own progress analytically. I knew exactly why I was failing at moguls in a way an 8-year-old couldn't articulate."},
+      {"speaker": "A", "text": "Yes, the analytical awareness is useful but it also creates a meta-anxiety. I'm watching myself fail in real time and providing running commentary."},
+      {"speaker": "B", "text": "Which means you have two problems: the skill itself and managing the inner critic that adult learning activates."},
+      {"speaker": "A", "text": "And the piano has become, secondarily, a practice in tolerating incompetence. Which might be more valuable than the piano."}
+    ],
+    "expected_score": 61,
+    "rationale": "Genuine reflection on adult learning with original insight about ego protection and the inner critic. Personal, specific, and lands on an unexpected secondary value.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_053",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "I want to learn to code."},
+      {"speaker": "B", "text": "What kind of projects do you want to build?"},
+      {"speaker": "A", "text": "Not sure yet. Maybe apps."},
+      {"speaker": "B", "text": "Start with Python. It's readable and versatile."},
+      {"speaker": "A", "text": "Is it hard?"},
+      {"speaker": "B", "text": "Not the basics. You could be writing useful scripts in a weekend."},
+      {"speaker": "A", "text": "Okay, I'll look up some tutorials."}
+    ],
+    "expected_score": 15,
+    "rationale": "Beginner enquiry with standard accurate advice. No depth, no specificity beyond generic Python recommendation.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_054",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "I realized last week that I've been performing happiness in my relationship."},
+      {"speaker": "B", "text": "What do you mean by performing?"},
+      {"speaker": "A", "text": "Acting as though I'm more satisfied than I am. Not lying about anything specific — just not volunteering the truth that I feel unseen a lot."},
+      {"speaker": "B", "text": "Why perform it rather than say it?"},
+      {"speaker": "A", "text": "Because I'm afraid that saying it will either start a fight, or change nothing, or worse — confirm that he does see me and just doesn't care."},
+      {"speaker": "B", "text": "That last fear is interesting. The worst-case isn't conflict, it's understanding without action."},
+      {"speaker": "A", "text": "Yes. I can explain away inaction as ignorance. If he knows and still doesn't change, I have no excuse to stay."},
+      {"speaker": "B", "text": "So the performance is actually protecting the relationship by preventing a clarity you're not ready for."},
+      {"speaker": "A", "text": "I hate that that's true but yes."}
+    ],
+    "expected_score": 73,
+    "rationale": "Deeply honest psychological self-examination. Identifies the real mechanism behind the behavior (protecting the relationship by avoiding clarity). Uncomfortable and true.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_055",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "My daughter was born three months ago."},
+      {"speaker": "B", "text": "How has it changed you?"},
+      {"speaker": "A", "text": "The change I didn't expect was in my relationship with the future. I've always been quite abstract about it — it was a theoretical space where things would happen. Now it's concrete because she will be in it. When I imagine 2050, I imagine her at 27, not a statistical scenario."},
+      {"speaker": "B", "text": "You've personalized time."},
+      {"speaker": "A", "text": "Yes. And it's also changed how I think about risk and investment in the world — I have skin in the game for things like climate and governance now in a way I didn't before. It wasn't cynicism before, just abstraction."},
+      {"speaker": "B", "text": "There's a version of this in Rawls — reasoning behind the veil of ignorance to get to just principles. But that's abstract. Actual children are much better at cutting through the abstraction than thought experiments."},
+      {"speaker": "A", "text": "The thought experiment asks you to imagine you don't know your position. The child just places you in someone else's future. It's the same thing but viscerally real."},
+      {"speaker": "B", "text": "Which is why societies that have recently had demographic collapses — where the old outnumber the young — are observed to be less future-oriented in their policy. The abstract claim is replaced by naked self-interest when there are fewer hostages to the future."},
+      {"speaker": "A", "text": "Children as hostages to the future. That's a grim framing but it's exactly right."},
+      {"speaker": "B", "text": "Buchanan and Tullock had something like this in public choice theory. Long-run thinking requires stakeholders in the long run."}
+    ],
+    "expected_score": 84,
+    "rationale": "Personal observation (parenthood personalizing time) connects to political philosophy, public choice theory, and Rawls. Original synthesis of personal experience and academic theory. Genuinely illuminating.",
+    "edge_case_type": "life_experience_generating_insight"
+  },
+  {
+    "id": "bench_056",
+    "domain": "finance",
+    "transcript": [
+      {"speaker": "A", "text": "I've been thinking about how attention is the real currency of the internet economy."},
+      {"speaker": "B", "text": "The attention economy, yes."},
+      {"speaker": "A", "text": "But what strikes me is that the unit of trade is asymmetric. The platform captures 100% of my attention-time, and in return gives me... variable-ratio reinforcement that keeps me coming back. The exchange rate is never negotiated."},
+      {"speaker": "B", "text": "It's essentially a monopsony in the attention market. Users don't have outside options that aren't also attention-extracting, so they can't walk away."},
+      {"speaker": "A", "text": "And the traditional economic tools for market power — antitrust, price regulation — don't apply well because the 'price' is free. The currency isn't money."},
+      {"speaker": "B", "text": "Herbert Simon had a version of this in the 1970s — he said that in a world of information abundance, the scarce resource is attention. He was right but ahead of the mechanisms to exploit it."},
+      {"speaker": "A", "text": "The problem is that attention isn't fungible the way money is. A distracted hour is different from a focused hour, but the platform captures both equally. So the measure of extraction is systematically undervalued."},
+      {"speaker": "B", "text": "You'd need quality-weighted attention accounting. Which doesn't exist but would completely change the calculus of platform regulation."}
+    ],
+    "expected_score": 78,
+    "rationale": "Original economic analysis of attention markets with specific named academic reference (Herbert Simon). The quality-weighted attention accounting idea is genuinely novel.",
+    "edge_case_type": "novel_but_shallow"
+  },
+  {
+    "id": "bench_057",
+    "domain": "daily_life",
+    "transcript": [
+      {"speaker": "A", "text": "Have you tried that new restaurant on Rue de Bretagne?"},
+      {"speaker": "B", "text": "No, what's it like?"},
+      {"speaker": "A", "text": "Really good. Natural wines, small plates. The burrata was exceptional."},
+      {"speaker": "B", "text": "I love that street. So many good options."},
+      {"speaker": "A", "text": "You should try it. Make a reservation though, it gets busy."}
+    ],
+    "expected_score": 11,
+    "rationale": "Restaurant recommendation. Pleasant, zero intellectual content.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_058",
+    "domain": "tech",
+    "transcript": [
+      {"speaker": "A", "text": "I've been re-reading The Mythical Man-Month."},
+      {"speaker": "B", "text": "Still holding up?"},
+      {"speaker": "A", "text": "Remarkably. The conceptual integrity argument especially — the idea that a system with a unified design vision is better than one with individually optimized components. We've somehow managed to forget this repeatedly."},
+      {"speaker": "B", "text": "Conway's Law is the organizational version of the same insight. Your system architecture mirrors your org chart. Both are saying: design coherence requires ownership coherence."},
+      {"speaker": "A", "text": "And the modern response to this problem — microservices with team autonomy — actually makes conceptual integrity harder, not easier. You get locally optimized services that produce a globally incoherent experience."},
+      {"speaker": "B", "text": "The inverse Conway maneuver tries to address this — design your org structure to produce the architecture you want. But it's incredibly hard to execute because org design is driven by much more than architecture."},
+      {"speaker": "A", "text": "I've started keeping a 'conceptual integrity ledger' — decisions that sacrifice coherence for velocity or team autonomy. When it gets long enough, the architecture review is triggered by the ledger, not by some arbitrary schedule."},
+      {"speaker": "B", "text": "That's an interesting operationalization. You're making the accumulated debt visible before it becomes a crisis."}
+    ],
+    "expected_score": 71,
+    "rationale": "Deep software architecture discussion connecting Brooks to Conway to modern microservices failure modes. Original practice described (conceptual integrity ledger). Informed and specific.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_059",
+    "domain": "relationships",
+    "transcript": [
+      {"speaker": "A", "text": "She said yes."},
+      {"speaker": "B", "text": "Wait — you proposed?"},
+      {"speaker": "A", "text": "Last night."},
+      {"speaker": "B", "text": "Oh my god. Tell me everything."},
+      {"speaker": "A", "text": "I was so nervous I forgot half of what I planned to say. But she was crying before I even got to the question."},
+      {"speaker": "B", "text": "How do you feel?"},
+      {"speaker": "A", "text": "Like I've made the easiest decision of my life."}
+    ],
+    "expected_score": 38,
+    "rationale": "Emotionally significant but conversationally light. A joyful life event with minimal reflection. The final line has warmth but not depth.",
+    "edge_case_type": null
+  },
+  {
+    "id": "bench_060",
+    "domain": "philosophy",
+    "transcript": [
+      {"speaker": "A", "text": "I've been trying to articulate something I've only ever felt."},
+      {"speaker": "B", "text": "Go ahead."},
+      {"speaker": "A", "text": "I think there's a kind of knowledge that can't be transmitted linguistically. Not just because we lack words but because the knowledge is constituted by the experience itself. Like the knowledge of what grief feels like after losing a parent."},
+      {"speaker": "B", "text": "Wittgenstein's private language problem adjacent. Or maybe Polanyi — tacit knowledge. 'We know more than we can tell.'"},
+      {"speaker": "A", "text": "Polanyi is closer. But I'm trying to go further. I don't just think this knowledge is hard to transmit. I think the attempt to transmit it through language actually changes what you know. The act of articulation reduces it."},
+      {"speaker": "B", "text": "That's interesting. You're saying language isn't a lossless medium for experience — it's a lossy compression that loses the specific texture of the knowledge."},
+      {"speaker": "A", "text": "Yes. And there's a paradox here: the people most capable of articulating a type of experience — the most verbally gifted — may end up with a different relationship to that experience than those who can't put it into words. The articulation might be replacing the original."},
+      {"speaker": "B", "text": "There's something like that in Buddhist thought — the danger of naming meditative states, because the name becomes a substitute for the state."},
+      {"speaker": "A", "text": "Which is why I hesitate to fully articulate what I'm trying to say, even now."},
+      {"speaker": "B", "text": "And that hesitation is itself a demonstration of the claim."},
+      {"speaker": "A", "text": "Yes. The most accurate thing I can do is point at it and fall silent."}
+    ],
+    "expected_score": 91,
+    "rationale": "Extraordinary philosophical conversation — original phenomenological claim about the lossy compression of language, connected to Polanyi and Buddhist practice. The conversation performs its own thesis. One of the most intellectually rich in the set.",
+    "edge_case_type": "life_changing"
+  }
+]
