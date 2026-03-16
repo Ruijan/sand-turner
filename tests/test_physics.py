@@ -107,3 +107,28 @@ class TestBoundaryReflection:
         assert np.all(radii <= cs.vessel_radius + 1e-6)
         assert np.all(traj.positions[:, 2] >= -1e-6)
         assert np.all(traj.positions[:, 2] <= cs.vessel_height + 1e-6)
+
+
+class TestIntegration:
+    def test_full_simulation_in_oil_produces_trajectory(self):
+        """End-to-end: reduced params + silicone oil -> meaningful trajectory."""
+        cs = CoilSetup(n_levels=2)
+        p = Particle()
+        m = Medium.silicone_oil_1000()
+        traj = simulate(cs, p, m, t_span=0.05, max_step=5e-3)
+        # Should have many time steps
+        assert len(traj.times) > 10
+        # Should have B-field data
+        assert traj.b_fields.shape == traj.positions.shape
+        # Metadata should be populated
+        assert traj.metadata["medium"] == "silicone_oil_1000"
+
+    def test_air_vs_oil_different_trajectories(self):
+        """Air and oil should produce noticeably different trajectories."""
+        cs = CoilSetup(n_levels=2)
+        p = Particle()
+        start = np.array([0.02, 0.0, 0.12])
+        traj_air = simulate(cs, p, Medium.air(), t_span=0.05, initial_position=start, max_step=5e-3)
+        traj_oil = simulate(cs, p, Medium.silicone_oil_1000(), t_span=0.05, initial_position=start, max_step=5e-3)
+        # Final positions should differ due to different drag
+        assert not np.allclose(traj_air.positions[-1], traj_oil.positions[-1], atol=1e-6)
