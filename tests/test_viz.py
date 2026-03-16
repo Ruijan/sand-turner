@@ -54,3 +54,34 @@ class TestPlotComparison:
         fig = plot_comparison([t1, t2], labels=["air", "oil"])
         import matplotlib.figure
         assert isinstance(fig, matplotlib.figure.Figure)
+
+
+class TestGenerateViewer:
+    def test_generates_html_file(self, tmp_path):
+        from sand_turner.sim.viz_interactive import generate_viewer
+        from sand_turner.sim.fields import CoilSetup
+        traj = _make_dummy_trajectory()
+        cs = CoilSetup()
+        out = generate_viewer(traj, cs, output_path=tmp_path / "viewer.html")
+        assert out.exists()
+        assert out.suffix == ".html"
+
+    def test_html_contains_simulation_data(self, tmp_path):
+        from sand_turner.sim.viz_interactive import generate_viewer
+        from sand_turner.sim.fields import CoilSetup
+        traj = _make_dummy_trajectory()
+        cs = CoilSetup()
+        out = generate_viewer(traj, cs, output_path=tmp_path / "viewer.html")
+        content = out.read_text()
+        assert "SIMULATION_DATA" in content
+        assert "three" in content.lower() or "THREE" in content
+
+    def test_html_contains_trajectory_data(self, tmp_path):
+        from sand_turner.sim.viz_interactive import generate_viewer
+        from sand_turner.sim.fields import CoilSetup
+        traj = _make_dummy_trajectory()
+        cs = CoilSetup()
+        out = generate_viewer(traj, cs, output_path=tmp_path / "viewer.html")
+        content = out.read_text()
+        assert '"positions"' in content
+        assert '"times"' in content

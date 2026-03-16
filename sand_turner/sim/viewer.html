@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sand-Turner Trajectory Viewer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a1a;
+    color: #d4a843;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+  }
+  #canvas-container { width: 100vw; height: 100vh; }
+  canvas { display: block; }
+
+  /* Control panel */
+  #controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 18, 15, 0.92);
+    border: 1px solid #6b5b3a;
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 10;
+  }
+  #controls button {
+    background: #2a2418;
+    color: #d4a843;
+    border: 1px solid #6b5b3a;
+    border-radius: 4px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  #controls button:hover { background: #3a3220; }
+  #controls button.active { background: #5a4a2a; border-color: #d4a843; }
+  #timeline {
+    width: 260px;
+    accent-color: #d4a843;
+  }
+  #time-display {
+    font-size: 12px;
+    min-width: 70px;
+    text-align: center;
+  }
+
+  /* Layer toggles */
+  #layers {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(20, 18, 15, 0.92);
+    border: 1px solid #6b5b3a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    z-index: 10;
+  }
+  #layers h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: #a08040;
+  }
+  #layers label {
+    display: block;
+    font-size: 12px;
+    margin: 4px 0;
+    cursor: pointer;
+    color: #c4a060;
+  }
+  #layers input[type="checkbox"] { accent-color: #d4a843; margin-right: 6px; }
+
+  /* Info panel */
+  #info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(20, 18, 15, 0.92);
+    border: 1px solid #6b5b3a;
+    border-radius: 8px;
+    padding: 14px 18px;
+    z-index: 10;
+    min-width: 220px;
+  }
+  #info h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: #a08040;
+  }
+  #info .row {
+    font-size: 11px;
+    margin: 3px 0;
+    color: #c4a060;
+  }
+  #info .val { color: #d4a843; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div id="canvas-container"></div>
+
+<!-- Layer toggles -->
+<div id="layers">
+  <h3>Layers</h3>
+  <label><input type="checkbox" id="toggle-trail" checked> Trail</label>
+  <label><input type="checkbox" id="toggle-coils" checked> Coil Pillars</label>
+  <label><input type="checkbox" id="toggle-vessel" checked> Vessel</label>
+  <label><input type="checkbox" id="toggle-bfield" checked> B-field Arrows</label>
+</div>
+
+<!-- Info panel -->
+<div id="info">
+  <h3>Particle Info</h3>
+  <div class="row">Position: <span class="val" id="info-pos">--</span></div>
+  <div class="row">Velocity: <span class="val" id="info-vel">--</span></div>
+  <div class="row">|B|: <span class="val" id="info-bmag">--</span></div>
+  <div class="row">Medium: <span class="val" id="info-medium">--</span></div>
+  <div class="row">Frame: <span class="val" id="info-frame">--</span></div>
+</div>
+
+<!-- Playback controls -->
+<div id="controls">
+  <button id="btn-play">Play</button>
+  <input type="range" id="timeline" min="0" max="1" step="0.001" value="0">
+  <span id="time-display">0.000 s</span>
+  <button id="btn-speed">1x</button>
+</div>
+
+<!-- Simulation data placeholder — replaced by Python generator -->
+<script>
+/* __SIMULATION_DATA__ */
+</script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const DATA = window.SIMULATION_DATA;
+if (!DATA) {
+  document.body.innerHTML = '<p style="color:#d4a843;padding:40px;font-family:monospace;">No simulation data loaded.</p>';
+  throw new Error('No SIMULATION_DATA');
+}
+
+const N = DATA.times.length;
+const cs = DATA.coil_setup;
+// Scale factor: simulation uses metres, we render in scene units (1 unit = 1m works fine with camera adjustments)
+const SCALE = 1.0;
+
+// ─── Renderer & Scene ───────────────────────────────────────────
+const container = document.getElementById('canvas-container');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x1a1a1a);
+container.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x1a1a1a, 2.5);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.001, 10);
+const vesselCenter = new THREE.Vector3(0, cs.vessel_height * 0.5 * SCALE, 0);
+camera.position.set(0.25 * SCALE, cs.vessel_height * 0.5 * SCALE, 0.25 * SCALE);
+camera.lookAt(vesselCenter);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(vesselCenter);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.update();
+
+// ─── Lights ─────────────────────────────────────────────────────
+scene.add(new THREE.AmbientLight(0x604020, 0.6));
+const dirLight = new THREE.DirectionalLight(0xffeedd, 1.0);
+dirLight.position.set(0.3, 0.4, 0.2);
+scene.add(dirLight);
+
+// ─── Coordinate helper: simulation uses z-up, Three.js uses y-up ─
+function simToThree(x, y, z) {
+  return new THREE.Vector3(x * SCALE, z * SCALE, -y * SCALE);
+}
+
+// ─── Vessel (wireframe cylinder) ────────────────────────────────
+const vesselGroup = new THREE.Group();
+const vesselGeom = new THREE.CylinderGeometry(
+  cs.vessel_radius * SCALE, cs.vessel_radius * SCALE,
+  cs.vessel_height * SCALE, 32, 1, true
+);
+const vesselMat = new THREE.MeshBasicMaterial({
+  color: 0x6b8090, wireframe: true, transparent: true, opacity: 0.25
+});
+const vesselMesh = new THREE.Mesh(vesselGeom, vesselMat);
+vesselMesh.position.copy(vesselCenter);
+vesselGroup.add(vesselMesh);
+
+// Top and bottom rings
+const ringGeom = new THREE.RingGeometry(cs.vessel_radius * SCALE * 0.98, cs.vessel_radius * SCALE, 48);
+const ringMat = new THREE.MeshBasicMaterial({ color: 0x8b7040, side: THREE.DoubleSide, transparent: true, opacity: 0.3 });
+const bottomRing = new THREE.Mesh(ringGeom, ringMat);
+bottomRing.rotation.x = -Math.PI / 2;
+bottomRing.position.y = 0;
+vesselGroup.add(bottomRing);
+const topRing = new THREE.Mesh(ringGeom.clone(), ringMat.clone());
+topRing.rotation.x = -Math.PI / 2;
+topRing.position.y = cs.vessel_height * SCALE;
+vesselGroup.add(topRing);
+scene.add(vesselGroup);
+
+// ─── Coil pillars ───────────────────────────────────────────────
+const coilGroup = new THREE.Group();
+const pillarColors = [0xc47832, 0x32a0c4, 0x8cc432, 0xc43264];
+cs.pillar_positions.forEach((pp, idx) => {
+  const pillarGeom = new THREE.BoxGeometry(
+    0.012 * SCALE, cs.vessel_height * SCALE, 0.012 * SCALE
+  );
+  const pillarMat = new THREE.MeshPhongMaterial({
+    color: pillarColors[idx % pillarColors.length],
+    transparent: true, opacity: 0.7
+  });
+  const pillar = new THREE.Mesh(pillarGeom, pillarMat);
+  pillar.position.copy(simToThree(pp[0], pp[1], cs.vessel_height * 0.5));
+  coilGroup.add(pillar);
+
+  // Level indicators
+  const nLevels = cs.n_levels || 5;
+  for (let lv = 0; lv < nLevels; lv++) {
+    const frac = nLevels > 1 ? lv / (nLevels - 1) : 0.5;
+    const z = 0.025 + frac * (cs.vessel_height - 0.05);
+    const ringG = new THREE.TorusGeometry(0.015 * SCALE, 0.002 * SCALE, 8, 16);
+    const ringM = new THREE.MeshPhongMaterial({
+      color: pillarColors[idx % pillarColors.length], transparent: true, opacity: 0.5
+    });
+    const ring = new THREE.Mesh(ringG, ringM);
+    ring.position.copy(simToThree(pp[0], pp[1], z));
+    ring.rotation.x = Math.PI / 2;
+    coilGroup.add(ring);
+  }
+});
+scene.add(coilGroup);
+
+// ─── Trail ──────────────────────────────────────────────────────
+const TRAIL_MAX = N;
+const trailPositions = new Float32Array(TRAIL_MAX * 3);
+const trailColors = new Float32Array(TRAIL_MAX * 4);
+const trailGeom = new THREE.BufferGeometry();
+trailGeom.setAttribute('position', new THREE.BufferAttribute(trailPositions, 3));
+trailGeom.setAttribute('color', new THREE.BufferAttribute(trailColors, 4));
+const trailMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true });
+const trailLine = new THREE.Line(trailGeom, trailMat);
+scene.add(trailLine);
+
+// ─── Particle ───────────────────────────────────────────────────
+const particleGeom = new THREE.SphereGeometry(0.004 * SCALE, 16, 16);
+const particleMat = new THREE.MeshPhongMaterial({ color: 0xd4a843, emissive: 0x6b5020, emissiveIntensity: 0.5 });
+const particleMesh = new THREE.Mesh(particleGeom, particleMat);
+scene.add(particleMesh);
+
+// Glow sprite
+const glowCanvas = document.createElement('canvas');
+glowCanvas.width = 64; glowCanvas.height = 64;
+const gctx = glowCanvas.getContext('2d');
+const grad = gctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+grad.addColorStop(0, 'rgba(212,168,67,0.6)');
+grad.addColorStop(1, 'rgba(212,168,67,0.0)');
+gctx.fillStyle = grad;
+gctx.fillRect(0, 0, 64, 64);
+const glowTex = new THREE.CanvasTexture(glowCanvas);
+const glowMat = new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending });
+const glowSprite = new THREE.Sprite(glowMat);
+glowSprite.scale.set(0.03, 0.03, 1);
+particleMesh.add(glowSprite);
+
+// ─── B-field arrows ─────────────────────────────────────────────
+const bFieldGroup = new THREE.Group();
+const arrowHelpers = [];
+const ARROW_GRID = 4;
+for (let ix = -ARROW_GRID; ix <= ARROW_GRID; ix++) {
+  for (let iz = 0; iz <= ARROW_GRID; iz++) {
+    const x = (ix / ARROW_GRID) * cs.vessel_radius * 0.8;
+    const z = (iz / ARROW_GRID) * cs.vessel_height;
+    const origin = simToThree(x, 0, z);
+    const arrow = new THREE.ArrowHelper(
+      new THREE.Vector3(0, 1, 0), origin, 0.01 * SCALE, 0x4488aa, 0.003, 0.002
+    );
+    arrow.visible = true;
+    arrowHelpers.push({ arrow, simX: x, simY: 0, simZ: z });
+    bFieldGroup.add(arrow);
+  }
+}
+scene.add(bFieldGroup);
+
+// ─── State ──────────────────────────────────────────────────────
+let currentFrame = 0;
+let playing = false;
+let speed = 1;
+const speeds = [0.25, 0.5, 1, 2, 4];
+let speedIdx = 2;
+let lastTimestamp = 0;
+let accumTime = 0;
+
+const btnPlay = document.getElementById('btn-play');
+const btnSpeed = document.getElementById('btn-speed');
+const timeline = document.getElementById('timeline');
+const timeDisplay = document.getElementById('time-display');
+const infoPos = document.getElementById('info-pos');
+const infoVel = document.getElementById('info-vel');
+const infoBmag = document.getElementById('info-bmag');
+const infoMedium = document.getElementById('info-medium');
+const infoFrame = document.getElementById('info-frame');
+
+if (DATA.metadata && DATA.metadata.medium) {
+  infoMedium.textContent = DATA.metadata.medium;
+}
+
+btnPlay.addEventListener('click', () => {
+  playing = !playing;
+  btnPlay.textContent = playing ? 'Pause' : 'Play';
+  btnPlay.classList.toggle('active', playing);
+  if (playing) lastTimestamp = performance.now();
+});
+
+btnSpeed.addEventListener('click', () => {
+  speedIdx = (speedIdx + 1) % speeds.length;
+  speed = speeds[speedIdx];
+  btnSpeed.textContent = speed + 'x';
+});
+
+timeline.addEventListener('input', () => {
+  const frac = parseFloat(timeline.value);
+  currentFrame = Math.round(frac * (N - 1));
+  accumTime = DATA.times[currentFrame];
+});
+
+// ─── Layer toggles ──────────────────────────────────────────────
+document.getElementById('toggle-trail').addEventListener('change', (e) => { trailLine.visible = e.target.checked; });
+document.getElementById('toggle-coils').addEventListener('change', (e) => { coilGroup.visible = e.target.checked; });
+document.getElementById('toggle-vessel').addEventListener('change', (e) => { vesselGroup.visible = e.target.checked; });
+document.getElementById('toggle-bfield').addEventListener('change', (e) => { bFieldGroup.visible = e.target.checked; });
+
+// ─── Update ─────────────────────────────────────────────────────
+function updateFrame(frame) {
+  frame = Math.max(0, Math.min(N - 1, frame));
+  currentFrame = frame;
+
+  const pos = DATA.positions[frame];
+  const vel = DATA.velocities[frame];
+  const bf = DATA.b_fields[frame];
+  const t = DATA.times[frame];
+
+  // Particle position
+  const p3 = simToThree(pos[0], pos[1], pos[2]);
+  particleMesh.position.copy(p3);
+
+  // Trail: draw from frame 0 to current frame
+  const trailLen = frame + 1;
+  const fadeWindow = Math.min(trailLen, 200);
+  for (let i = 0; i < trailLen; i++) {
+    const pp = DATA.positions[i];
+    const tp = simToThree(pp[0], pp[1], pp[2]);
+    trailPositions[i * 3] = tp.x;
+    trailPositions[i * 3 + 1] = tp.y;
+    trailPositions[i * 3 + 2] = tp.z;
+    // Fade: older points more transparent
+    const age = (trailLen - 1 - i) / fadeWindow;
+    const alpha = Math.max(0, 1.0 - age);
+    trailColors[i * 4] = 0.83;     // r
+    trailColors[i * 4 + 1] = 0.66; // g
+    trailColors[i * 4 + 2] = 0.26; // b
+    trailColors[i * 4 + 3] = alpha;
+  }
+  trailGeom.attributes.position.needsUpdate = true;
+  trailGeom.attributes.color.needsUpdate = true;
+  trailGeom.setDrawRange(0, trailLen);
+
+  // B-field arrows — interpolate from nearest data
+  const bfVec = new THREE.Vector3(bf[0], bf[1], bf[2]);
+  const bmag = bfVec.length();
+  arrowHelpers.forEach(({ arrow, simX, simY, simZ }) => {
+    // Simple: show field direction from current frame data (uniform display)
+    const dir = simToThree(bf[0], bf[1], bf[2]).normalize();
+    if (dir.length() > 0.001) {
+      arrow.setDirection(dir);
+      arrow.setLength(Math.min(bmag * 2000, 0.04) * SCALE, 0.003, 0.002);
+    }
+  });
+
+  // Info panel
+  const vmag = Math.sqrt(vel[0] ** 2 + vel[1] ** 2 + vel[2] ** 2);
+  infoPos.textContent = `(${(pos[0]*1000).toFixed(1)}, ${(pos[1]*1000).toFixed(1)}, ${(pos[2]*1000).toFixed(1)}) mm`;
+  infoVel.textContent = `${(vmag*1000).toFixed(2)} mm/s`;
+  infoBmag.textContent = `${(bmag*1e6).toFixed(1)} uT`;
+  infoFrame.textContent = `${frame}/${N - 1}`;
+
+  // Timeline & time
+  timeline.value = frame / (N - 1);
+  timeDisplay.textContent = t.toFixed(3) + ' s';
+}
+
+// ─── Animation loop ─────────────────────────────────────────────
+function animate(timestamp) {
+  requestAnimationFrame(animate);
+
+  if (playing && N > 1) {
+    const dt = (timestamp - lastTimestamp) / 1000.0;
+    lastTimestamp = timestamp;
+    accumTime += dt * speed;
+
+    // Find frame for accumulated time
+    const maxT = DATA.times[N - 1];
+    if (accumTime > maxT) {
+      accumTime = 0;
+      currentFrame = 0;
+    }
+    // Binary search for frame
+    let lo = 0, hi = N - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (DATA.times[mid] < accumTime) lo = mid + 1;
+      else hi = mid;
+    }
+    currentFrame = lo;
+  }
+
+  updateFrame(currentFrame);
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+// ─── Resize handler ─────────────────────────────────────────────
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Start
+updateFrame(0);
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
